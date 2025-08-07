@@ -1,0 +1,56 @@
+<template>
+    <lightning-card title="Loan Amortization Schedule" icon-name="standard:opportunity">
+        <div class="slds-p-around_medium">
+            
+            <lightning-input 
+                type="number"
+                label="Principal Amount"
+                min="0"
+                value={principal}
+                onchange={handlePrincipalChange}>
+            </lightning-input>
+            
+            <lightning-input 
+                type="number" 
+                label="Annual Interest Rate (%)"
+                step="0.01"
+                min="0"
+                value={rate}
+                onchange={handleRateChange}>
+            </lightning-input>
+            
+            <lightning-input
+                type="number"
+                label="Duration (Months)"
+                min="1"
+                value={months}
+                onchange={handleMonthsChange}>
+            </lightning-input>
+            
+            <
+            <lightning-button 
+                label="Calculate" 
+                onclick={calculateSchedule} 
+                class="slds-m-top_small">
+            </lightning-button>
+            
+            <lightning-button 
+                label="Reset" 
+                variant="destructive" 
+                onclick={resetForm} 
+                class="slds-m-top_small slds-m-left_small">
+            </lightning-button>
+        </div>
+        
+        
+        <template if:true={schedule.length}>
+            <lightning-datatable
+                data={schedule}
+                columns={columns}
+                key-field="id"
+                hide-checkbox-column="true"
+                class="slds-m-around_medium">
+            </lightning-datatable>
+        </template>
+    </lightning-card>
+</template>
